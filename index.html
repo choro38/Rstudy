@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Rstudy</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--sub:#5d6678;--line:#dde2ee}
+@media (prefers-color-scheme: dark){:root{--bg:#121520;--card:#1b2030;--ink:#e8ecf6;--sub:#a1abc2;--line:#2e3650}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;
+  line-height:1.7;font-size:17px;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:720px;margin:0 auto;padding:20px 14px 56px}
+h1{font-size:1.6rem;margin:0}
+.lead{margin:.2rem 0 18px;color:var(--sub);font-size:.92rem}
+#quiz-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){#quiz-list{grid-template-columns:1fr}}
+.quiz-card{display:flex;flex-direction:column;justify-content:center;min-height:84px;text-decoration:none;color:inherit;
+  background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:12px 14px}
+.quiz-card:hover{border-color:var(--c)}
+.quiz-card:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.quiz-card .nm{font-size:1.2rem;font-weight:700}
+.quiz-card .st{font-size:.82rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Rstudy</h1>
+  <p class="lead">中学1年　科目をえらんでね</p>
+  <div id="quiz-list">
+    <a class="quiz-card" href="./kokugo.html" data-key="rstudy-kokugo-v1" style="--c:#b5413a">
+      <span class="nm">国語</span>
+      <span class="st">まだ正解の記録なし</span>
+    </a>
+    <a class="quiz-card" href="./sugaku.html" data-key="rstudy-sugaku-v1" style="--c:#2f6fa3">
+      <span class="nm">数学</span>
+      <span class="st">まだ正解の記録なし</span>
+    </a>
+    <a class="quiz-card" href="./eigo.html" data-key="rstudy-eigo-v1" style="--c:#3c7a3a">
+      <span class="nm">英語</span>
+      <span class="st">まだ正解の記録なし</span>
+    </a>
+    <a class="quiz-card" href="./rika.html" data-key="rstudy-rika-v1" style="--c:#1f6f6b">
+      <span class="nm">理科</span>
+      <span class="st">まだ正解の記録なし</span>
+    </a>
+    <a class="quiz-card" href="./shakai.html" data-key="rstudy-shakai-v1" style="--c:#9a5a1a">
+      <span class="nm">社会</span>
+      <span class="st">まだ正解の記録なし</span>
+    </a>
+    <a class="quiz-card" href="./ongaku.html" data-key="rstudy-ongaku-v1" style="--c:#7a4a8c">
+      <span class="nm">音楽</span>
+      <span class="st">まだ正解の記録なし</span>
+    </a>
+    <a class="quiz-card" href="./bijutsu.html" data-key="rstudy-bijutsu-v1" style="--c:#a8453d">
+      <span class="nm">美術</span>
+      <span class="st">まだ正解の記録なし</span>
+    </a>
+    <a class="quiz-card" href="./gijutsu-katei.html" data-key="rstudy-gijutsu-katei-v1" style="--c:#8a6d12">
+      <span class="nm">技術・家庭</span>
+      <span class="st">まだ正解の記録なし</span>
+    </a>
+    <a class="quiz-card" href="./hoken-taiiku.html" data-key="rstudy-hoken-taiiku-v1" style="--c:#4a5f9c">
+      <span class="nm">保健体育</span>
+      <span class="st">まだ正解の記録なし</span>
+    </a>
+  </div>
+</main>
+<script>
+/* 各科目の「正解済」の数を、この端末に保存された記録から表示 */
+document.querySelectorAll('.quiz-card[data-key]').forEach(function(a){
+  try {
+    var s = JSON.parse(localStorage.getItem(a.dataset.key) || '{}');
+    var n = Object.values(s.res || {}).filter(function(v){ return v === 'o'; }).length;
+    if (n > 0) a.querySelector('.st').textContent = '正解済 ' + n + '問';
+  } catch(e) {}
+});
+</script>
+</body>
+</html>

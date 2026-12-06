@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>英語 | Rstudy</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1d2433; --sub:#5d6678; --line:#dde2ee;
+  --pri:#3c7a3a; --pri-ink:#ffffff; --star:#b9770e; --ok:#23703f; --ok-bg:#e4f3e9;
+  --ng:#a8342d; --ng-bg:#fbe9e7; --note:#8a5a00; --note-bg:#fff3d6; --blank:#e8edf8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121520; --card:#1b2030; --ink:#e8ecf6; --sub:#a1abc2; --line:#2e3650;
+    --pri:#7fd08a; --pri-ink:#0b0e17; --star:#e0a443; --ok:#6fd199; --ok-bg:#183326;
+    --ng:#ff8f86; --ng-bg:#3a1f1c; --note:#f0c36b; --note-bg:#33280f; --blank:#262d44;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;
+  line-height:1.7;font-size:17px;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{max-width:720px;margin:0 auto;padding:16px 14px 56px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+ruby rt{font-size:.55em;color:var(--sub)}
+h1{font-size:1.5rem;margin:0;line-height:1.35}
+.lead{margin:.2rem 0 0;color:var(--sub);font-size:.9rem}
+.sec{font-size:1.05rem;margin:26px 0 10px}
+.top{padding:6px 2px 4px}
+.toplink{display:inline-block;margin-bottom:6px;font-size:.88rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 12px}
+
+/* カテゴリー（単元）カード */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.cats{grid-template-columns:1fr}}
+.cat{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-left:8px solid var(--c,var(--pri));border-radius:14px;padding:14px 14px 12px;min-height:120px;display:flex;flex-direction:column}
+.cat:hover{border-color:var(--c,var(--pri))}
+.cat .nm{font-size:1.15rem;font-weight:700;line-height:1.35}
+.cat .sb{font-size:.82rem;color:var(--sub);margin-top:4px;flex:1}
+.cat .ct{font-size:.85rem;margin-top:8px;display:flex;justify-content:space-between}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--c,var(--pri))}
+
+/* 出題モード */
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.mode{flex:1 1 auto;min-width:110px;padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.92rem}
+.mode b{color:var(--star)}
+.mode[disabled]{opacity:.4;cursor:default}
+.foot{margin-top:30px;text-align:center}
+.link{background:none;border:none;color:var(--sub);text-decoration:underline;font-size:.85rem}
+.empty{color:var(--sub);font-size:.92rem;padding:10px 2px}
+
+/* 画面共通 */
+.nav{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px}
+.ttl{font-weight:700;flex:1;font-size:.95rem}
+.prog{font-size:.85rem;color:var(--sub);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--sub)}
+.chip.multi{border-color:var(--pri);color:var(--pri);font-weight:700}
+.chip.star{border-color:var(--star);color:var(--star);font-weight:700}
+.qtext{font-size:1.1rem;font-weight:600;margin:4px 0 14px}
+
+/* 選択肢 */
+.opts{display:flex;flex-direction:column;gap:8px}
+.orow{display:flex;gap:6px;align-items:stretch}
+.opt{flex:1;text-align:left;display:flex;gap:10px;align-items:flex-start;padding:12px 12px;background:var(--card);
+  border:1.5px solid var(--line);border-radius:12px}
+.opt .n{flex:none;font-weight:700;color:var(--pri)}
+.opt:hover:not([disabled]){border-color:var(--pri)}
+.opt.sel{border-color:var(--pri);background:var(--blank)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ng{border-color:var(--ng);background:var(--ng-bg)}
+.orow.struck .opt .t{text-decoration:line-through;opacity:.45}
+.elim{flex:none;width:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;color:var(--sub);font-size:1.1rem}
+.orow.struck .elim{background:var(--ng-bg);color:var(--ng);border-color:var(--ng)}
+.act{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:12px;border:1.5px solid var(--pri);background:var(--pri);color:var(--pri-ink);font-weight:700}
+.btn.ghost{background:transparent;color:var(--pri)}
+.btn[disabled]{opacity:.4;cursor:default}
+.res{margin-top:14px;padding:10px 14px;border-radius:12px;font-weight:700}
+.res.ok{background:var(--ok-bg);color:var(--ok)}
+.res.ng{background:var(--ng-bg);color:var(--ng)}
+.exp{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:.95rem}
+.flag{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:6px;background:var(--note-bg);color:var(--note);font-size:.8rem}
+.hint{font-size:.8rem;color:var(--sub);margin:8px 0 0}
+
+/* 結果 */
+.score{font-size:2.2rem;font-weight:800;color:var(--pri);margin:4px 0}
+.wlist{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.wlist li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.92rem}
+.wlist .a{color:var(--ok);font-weight:700;margin-top:4px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.more{grid-template-columns:1fr}}
+.more .cat{min-height:0;border-left-width:4px;border-left-color:var(--sub)}
+.more .cat .nm{font-size:1rem}
+.dq{margin-bottom:12px}
+.dq .qtext{font-size:1rem}
+.ans{margin-top:10px;padding:10px 12px;background:var(--blank);border-radius:12px;font-size:.95rem}
+.ans .pt{margin-top:6px;color:var(--sub);font-size:.85rem}
+.self{display:flex;gap:8px;margin-top:10px}
+.self button{flex:1;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.self button.on.o{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.self button.on.t{background:var(--note-bg);border-color:var(--star);color:var(--note)}
+.self button.on.x{background:var(--ng-bg);border-color:var(--ng);color:var(--ng)}
+.btn.small{padding:7px 14px;font-size:.88rem}
+@media (prefers-reduced-motion:no-preference){.bar>i{transition:width .3s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============================================================
+   データ（問題を追加するときは、ここを編集）
+   ・parts    : ホーム画面の見出し（例：教科書の単元／定期テスト対策）
+   ・groups   : 単元カード。part で見出しに紐づく
+   ・questions: 問題。g に groups の id を入れる。ans は 0 始まり（0=①）
+                選択肢は30字以内。ふりがなは q（問題文）だけ <ruby>漢字<rt>かんじ</rt></ruby>
+   ・desc     : 記述問題（使わなければ空のまま）
+   ============================================================ */
+const D = {
+ "title": "英語",
+ "parts": [
+  {
+   "id": "unit",
+   "name": "教科書の単元"
+  }
+ ],
+ "groups": [
+  {
+   "id": "u1",
+   "part": "unit",
+   "name": "単元1（サンプル）",
+   "sub": "ここに単元名と、どんな内容かを書きます"
+  }
+ ],
+ "questions": [
+  {
+   "id": "eigo-q1",
+   "g": "u1",
+   "cat": "be動詞",
+   "q": "「私は学生です。」を英語にしたものはどれか。",
+   "opts": [
+    "I am a student.",
+    "I is a student.",
+    "I are a student.",
+    "I am student.",
+    "I be a student."
+   ],
+   "ans": [
+    0
+   ],
+   "multi": false,
+   "exp": "<b>【正解】<\/b>主語が I のときの be 動詞は am です。「学生」のように数えられる名詞の単数には a をつけます。<br><b>【ほかの選択肢】<\/b>is は he・she・it など、are は you・we・they などに使います。",
+   "star": false,
+   "flag": "※サンプル問題です。教科書・ワークの内容に差し替えます"
+  }
+ ],
+ "desc": []
+};
+const KEY = 'rstudy-eigo-v1';
+let S = {res:{}, desc:{}};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+const NUM = ['①','②','③','④','⑤'];
+const PALETTE = ['#3c7a3a','#2f6fa3','#9a5a1a','#7a4a8c','#a8453d','#3c7a3a','#8a6d12','#4a5f9c'];
+const app = document.getElementById('app');
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) { if (c == null) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
+  return e;
+}
+function mount(...nodes){ app.replaceChildren(...nodes); window.scrollTo(0,0); }
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+D.groups.forEach((g,i) => { if (!g.color) g.color = PALETTE[i % PALETTE.length]; });
+
+/* ---------- ホーム ---------- */
+function home(){
+  const nodes = [];
+  nodes.push(h('header', {class:'top'},
+    h('a', {class:'toplink', href:'./index.html'}, '← 科目いちらん'),
+    h('h1', {}, D.title),
+    h('p', {class:'lead'}, D.questions.length ? ('全' + D.questions.length + '問') : 'じゅんび中')));
+
+  D.parts.forEach(p => {
+    const gs = D.groups.filter(g => g.part === p.id);
+    if (!gs.length) return;
+    nodes.push(h('h2', {class:'sec'}, p.name));
+    const grid = h('div', {class:'cats'});
+    gs.forEach(g => {
+      const qs = D.questions.filter(q => q.g === g.id);
+      const ok = qs.filter(q => S.res[q.id] === 'o').length;
+      grid.append(h('button', {class:'cat', style:'--c:'+g.color, onclick:()=>startQuiz(qs, g.name)},
+        h('span', {class:'nm'}, g.name),
+        h('span', {class:'sb'}, g.sub || ''),
+        h('span', {class:'ct'}, h('span', {}, qs.length + '問'), h('span', {}, '正解済 ' + ok)),
+        h('span', {class:'bar'}, h('i', {style:'width:'+Math.round(ok/Math.max(qs.length,1)*100)+'%'}))));
+    });
+    nodes.push(grid);
+  });
+
+  nodes.push(h('h2', {class:'sec'}, '出題モード'));
+  const wrong = D.questions.filter(q => S.res[q.id] === 'x');
+  const stars = D.questions.filter(q => q.star);
+  const flags = D.questions.filter(q => q.flag);
+  nodes.push(h('div', {class:'modes'},
+    h('button', {class:'mode', onclick:()=>startQuiz(D.questions, '全問')}, '全問（' + D.questions.length + '）'),
+    h('button', {class:'mode', onclick:()=>startQuiz(shuffle(D.questions), 'ランダム')}, 'ランダム'),
+    h('button', {class:'mode', disabled: stars.length ? null : 'disabled', onclick:()=>startQuiz(stars, '★頻出')}, h('b', {}, '★'), '頻出（' + stars.length + '）'),
+    h('button', {class:'mode', disabled: wrong.length ? null : 'disabled', onclick:()=>startQuiz(wrong, '間違えた問題')}, '間違えた問題（' + wrong.length + '）'),
+    h('button', {class:'mode', disabled: flags.length ? null : 'disabled', onclick:()=>startQuiz(flags, '要確認の問題')}, '要確認（' + flags.length + '）')));
+
+  if (D.desc && D.desc.length) {
+    const dDone = D.desc.filter(d => S.desc[d.id]).length;
+    nodes.push(h('h2', {class:'sec'}, 'そのほかの学習'));
+    nodes.push(h('div', {class:'more'},
+      h('button', {class:'cat', onclick:descView},
+        h('span', {class:'nm'}, '記述問題'),
+        h('span', {class:'sb'}, '自分の言葉で説明する。模範解答と採点ポイントで自己採点'),
+        h('span', {class:'ct'}, h('span', {}, D.desc.length + '問'), h('span', {}, '採点済 ' + dDone)))));
+  }
+  nodes.push(h('div', {class:'foot'},
+    h('button', {class:'link', onclick:()=>{ if(confirm('この科目の学習記録（○×）をすべて消しますか？')){ S={res:{}, desc:{}}; save(); home(); } }}, '学習記録をリセット')));
+  mount(...nodes);
+}
+
+/* ---------- 5択クイズ ---------- */
+let Q = null;
+function startQuiz(list, title){
+  if (!list.length) { alert('該当する問題がありません。'); return; }
+  Q = {list: list.slice(), title, i:0, correct:0, wrong:[]};
+  renderQ();
+}
+function renderQ(){
+  const q = Q.list[Q.i];
+  const sel = new Set();
+  let answered = false;
+  const opts = h('div', {class:'opts'});
+  const rows = [];
+  const resBox = h('div', {});
+  const actBox = h('div', {class:'act'});
+
+  function grade(){
+    answered = true;
+    const picked = [...sel].sort();
+    const right = picked.length === q.ans.length && picked.every((v,i)=>v===q.ans[i]);
+    rows.forEach((r,idx) => {
+      const b = r.querySelector('.opt'); b.disabled = true;
+      r.querySelector('.elim').disabled = true;
+      if (q.ans.includes(idx)) b.classList.add('ok');
+      else if (sel.has(idx)) b.classList.add('ng');
+      b.classList.remove('sel');
+    });
+    S.res[q.id] = right ? 'o' : 'x'; save();
+    if (right) Q.correct++; else Q.wrong.push(q);
+    resBox.append(
+      h('div', {class:'res ' + (right?'ok':'ng')}, right ? '正解' : '不正解　正答：' + q.ans.map(i=>NUM[i]).join('・')),
+      h('div', {class:'exp'}, h('div', {html:q.exp}), q.flag ? h('span', {class:'flag'}, q.flag) : null));
+    actBox.replaceChildren(h('button', {class:'btn', onclick:next}, Q.i+1 < Q.list.length ? '次の問題へ' : '結果を見る'));
+  }
+  function next(){ Q.i++; if (Q.i < Q.list.length) renderQ(); else resultView(); }
+
+  const gradeBtn = h('button', {class:'btn', disabled:'disabled', onclick:grade}, '回答する');
+  q.opts.forEach((t, idx) => {
+    const b = h('button', {class:'opt', onclick:()=>{
+      if (answered) return;
+      if (q.multi) {
+        if (sel.has(idx)) sel.delete(idx);
+        else if (sel.size < 2) sel.add(idx);
+        rows.forEach((r,k)=>r.querySelector('.opt').classList.toggle('sel', sel.has(k)));
+        if (sel.size === 2) gradeBtn.removeAttribute('disabled'); else gradeBtn.setAttribute('disabled','disabled');
+      } else { sel.add(idx); grade(); }
+    }}, h('span', {class:'n'}, NUM[idx]), h('span', {class:'t'}, t));
+    const x = h('button', {class:'elim', title:'消去法：この選択肢に取り消し線', 'aria-label':'この選択肢を消去', onclick:()=>row.classList.toggle('struck')}, '×');
+    const row = h('div', {class:'orow'}, b, x);
+    rows.push(row); opts.append(row);
+  });
+  if (q.multi) actBox.append(gradeBtn);
+
+  mount(
+    h('div', {class:'nav'},
+      h('button', {class:'back', onclick:()=>{ if((!answered && Q.i===0) || confirm('クイズを中断してホームに戻りますか？')) home(); }}, '← ホーム'),
+      h('span', {class:'ttl'}, Q.title),
+      h('span', {class:'prog'}, (Q.i+1) + ' / ' + Q.list.length)),
+    h('div', {class:'bar', style:'margin:0 0 12px;--c:var(--pri)'}, h('i', {style:'width:'+Math.round(Q.i/Q.list.length*100)+'%'})),
+    h('div', {class:'card'},
+      h('div', {class:'chips'},
+        h('span', {class:'chip'}, q.cat),
+        q.multi ? h('span', {class:'chip multi'}, '2つ選べ') : null,
+        q.star ? h('span', {class:'chip star'}, '★頻出') : null),
+      h('div', {class:'qtext', html:q.q}),
+      opts,
+      q.multi ? h('p', {class:'hint'}, '2つ選んで「回答する」を押してください。右端の×で消去法ができます。') : h('p', {class:'hint'}, '右端の×で選択肢に取り消し線を引けます（消去法）。'),
+      actBox, resBox));
+}
+function resultView(){
+  const n = Q.list.length, pct = Math.round(Q.correct / n * 100);
+  const nodes = [
+    h('div', {class:'nav'}, h('span', {class:'ttl'}, Q.title + ' の結果')),
+    h('div', {class:'card'},
+      h('div', {}, n + '問中'),
+      h('div', {class:'score'}, Q.correct + '問正解（' + pct + '%）'),
+      h('div', {class:'act'},
+        Q.wrong.length ? h('button', {class:'btn', onclick:()=>startQuiz(Q.wrong, '間違えた問題')}, '間違いだけやり直す（' + Q.wrong.length + '）') : null,
+        h('button', {class:'btn ghost', onclick:home}, 'ホームへ')))
+  ];
+  if (Q.wrong.length) {
+    const ul = h('ul', {class:'wlist'});
+    Q.wrong.forEach(q => ul.append(h('li', {},
+      h('div', {html:q.q}),
+      h('div', {class:'a'}, '正答：' + q.ans.map(i=>NUM[i] + ' ' + q.opts[i]).join(' ／ ')))));
+    nodes.push(h('h2', {class:'sec'}, '間違えた問題'), ul);
+  }
+  mount(...nodes);
+}
+
+/* ---------- 記述問題 ---------- */
+function descView(){
+  const nodes = [h('div', {class:'nav'},
+    h('button', {class:'back', onclick:home}, '← ホーム'),
+    h('span', {class:'ttl'}, '記述問題（自己採点）'),
+    h('span', {class:'prog'}, D.desc.filter(d=>S.desc[d.id]).length + ' / ' + D.desc.length))];
+  D.desc.forEach((d, i) => {
+    const ansBox = h('div', {});
+    const card = h('div', {class:'card dq'});
+    const btns = {};
+    function mark(v){
+      S.desc[d.id] = v; save();
+      Object.entries(btns).forEach(([k,b]) => b.classList.toggle('on', k === v));
+    }
+    const self = h('div', {class:'self'});
+    [['o','○ 書けた'],['t','△ 迷った'],['x','× 書けない']].forEach(([k,lab]) => {
+      const b = h('button', {class:k + (S.desc[d.id]===k?' on':''), onclick:()=>mark(k)}, lab);
+      btns[k] = b; self.append(b);
+    });
+    const show = h('button', {class:'btn ghost small', onclick:()=>{
+      if (ansBox.childNodes.length) { ansBox.replaceChildren(); show.textContent = '模範解答を見る'; return; }
+      ansBox.append(
+        h('div', {class:'ans'}, h('div', {html:d.a}), h('div', {class:'pt'}, '採点ポイント：' + d.pt)),
+        d.flag ? h('span', {class:'flag'}, d.flag) : null, self);
+      show.textContent = '閉じる';
+    }}, '模範解答を見る');
+    card.append(h('div', {class:'chips'}, h('span', {class:'chip'}, '記述 ' + (i+1)), d.cat ? h('span', {class:'chip'}, d.cat) : null),
+      h('div', {class:'qtext', html:d.q}), show, ansBox);
+    nodes.push(card);
+  });
+  mount(...nodes);
+}
+
+home();
+</script>
+</body>
+</html>
